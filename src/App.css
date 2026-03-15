@@ -1,0 +1,29 @@
+@font-face {
+    font-family: "Changa";
+    src: url("fonts\Changa-SemiBold.ttf");
+    font-weight: 600;
+    font-style: normal;
+}
+
+:root {
+  --primary: #ff5b5b;
+  --accent: #ffe9ef;
+
+  
+  --text-dark: #1f1f1f;
+  --text-light: #666;
+  --bg: #ffffff;
+}
+
+* {
+  font-family: "Changa";
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-dark);
+}

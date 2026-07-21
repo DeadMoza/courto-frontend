@@ -1,10 +1,13 @@
 import {  FaUser, FaMapMarkerAlt, FaPhoneAlt, FaFutbol, FaSearchLocation, FaEnvelope } from "react-icons/fa";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 export default function RegisterField({ t }) {
+  const [containerRef, visible] = useScrollReveal();
+
   return (
     <>
       <section className="register-section" id="register-field">
-        <div className="register-container">
+        <div ref={containerRef} className={`register-container ${visible ? 'is-visible' : ''}`}>
           <div className="register-header">
             <h2> {t.registerHeader} <span className="highlight">{t.appName}</span></h2>
             <p>{t.registerHighlight}</p>
@@ -88,7 +91,8 @@ export default function RegisterField({ t }) {
 
       <style>{`
         .register-section { padding: 60px 20px; background-image:url(/images/courtoPatternBackground.png); display: flex; justify-content: center; }
-        .register-container { max-width: 800px; width: 100%; }
+        .register-container { max-width: 800px; width: 100%; opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .register-container.is-visible { opacity: 1; transform: translateY(0); }
         .register-header { text-align: center; margin-bottom: 50px; }
         .register-header h2 { font-size: 36px; margin: 15px 0; color: var(--text-dark); }
         .register-header p { color: var(--text-light); max-width: 600px; margin: 0 auto; line-height: 1.6; }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaTimes, FaTiktok } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaLinkedin, FaTimes, FaTiktok } from "react-icons/fa";
 
 export default function Footer({ t, lang }) {
   const [showPrivacy, setShowPrivacy] = useState(false);
@@ -14,9 +14,8 @@ export default function Footer({ t, lang }) {
             <p>{t.footerHeader}</p>
             <div className="social-links">
               <a href="https://www.facebook.com/profile.php?id=61580518832958" target="_blank" rel="noreferrer"><FaFacebook /></a> 
-              <a href="https://www.instagram.com/courto.ly?igsh=NTc4MTIwNjQ2YQ==" target="_blank" rel="noreferrer"><FaInstagram /></a> 
-              <a href="#"><FaTwitter /></a> 
-              <a href="#"><FaLinkedin /></a> 
+              <a href="https://www.instagram.com/courto.ly?igsh=NTc4MTIwNjQ2YQ==" target="_blank" rel="noreferrer"><FaInstagram /></a>
+              <a href="https://www.linkedin.com/company/courtoly/" target="_blank" rel="noreferrer"><FaLinkedin /></a>
               <a href="#"><FaTiktok/></a>
             </div>
           </div>

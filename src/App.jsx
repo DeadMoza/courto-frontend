@@ -140,7 +140,7 @@ return (
         path="/"
         element={
           <>
-            <Navbar t={t} lang={lang} toggleLang={() => setLang(lang === "ar" ? "en" : "ar")} />
+            <Navbar t={t} lang={lang} toggleLang={toggleLang} />
             <Hero t={t} lang={lang} />
             <Apps t={t} lang={lang} />
             <RegisterField t={t} />

@@ -1,22 +1,25 @@
 import { FaApple, FaGooglePlay, FaArrowRight, FaArrowLeft } from "react-icons/fa";
+import useScrollReveal from "../hooks/useScrollReveal";
 
 export default function Apps({ t, lang }) {
   // Ensure these keys exist in your App.jsx content object
   const steps = [
-    t.appsSignUp, 
-    t.appsChargeWallet, 
-    t.appsBookField, 
-    t.appsPlay, 
+    t.appsSignUp,
+    t.appsChargeWallet,
+    t.appsBookField,
+    t.appsPlay,
     t.appsReview
   ];
 
   const isRtl = lang === 'ar';
+  const [userRowRef, userRowVisible] = useScrollReveal();
+  const [ownerRowRef, ownerRowVisible] = useScrollReveal();
 
   return (
     <>
       <section className="apps-section" id="apps">
         {/* User App Section */}
-        <div className={`app-row ${isRtl ? 'row-reverse' : ''}`}>
+        <div ref={userRowRef} className={`app-row ${isRtl ? 'row-reverse' : ''} ${userRowVisible ? 'is-visible' : ''}`}>
           <div className="phone-demo user-phone">
             <img src="images/courtoPhoneDemo.png" alt="User App Demo" />
           </div>
@@ -42,7 +45,7 @@ export default function Apps({ t, lang }) {
         </div>
 
         {/* Owner App Section */}
-        <div className={`app-row reverse-mobile ${isRtl ? '' : 'row-reverse'}`}>
+        <div ref={ownerRowRef} className={`app-row reverse-mobile ${isRtl ? '' : 'row-reverse'} ${ownerRowVisible ? 'is-visible' : ''}`}>
           <div className="app-details">
             <span className="badge">{t.appsManagerBadge}</span>
             <h2 className="manager-title">{t.appsManagerName}</h2>
@@ -67,7 +70,8 @@ export default function Apps({ t, lang }) {
 
       <style>{`
         .apps-section { padding: 100px 80px; background: #fdfdfd; display: flex; flex-direction: column; gap: 120px; overflow: hidden; }
-        .app-row { display: flex; align-items: center; gap: 80px; max-width: 1200px; margin: 0 auto; transition: 0.5s ease; }
+        .app-row { display: flex; align-items: center; gap: 80px; max-width: 1200px; margin: 0 auto; opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+        .app-row.is-visible { opacity: 1; transform: translateY(0); }
         .app-row.row-reverse { flex-direction: row-reverse; }
         .phone-demo img { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1)); }
         .user-phone { width: 340px; }
